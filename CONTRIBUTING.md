@@ -97,9 +97,11 @@ make build
 make test
 ```
 
-CI (`.github/workflows/ci.yml`) runs the same two commands on `macos-latest`
-for pushes to `main` and for pull requests. A pull request should pass CI
-before it is merged.
+CI (`.github/workflows/ci.yml`) runs the same two commands for pushes to `main`
+and for same-repository pull requests. It uses GitHub-hosted `macos-latest` by
+default, or the labels in the repository variable `CI_RUNNER_LABELS` when set
+(the main repository uses a self-hosted macOS runner). Fork pull requests are
+skipped. A pull request should pass CI before it is merged.
 
 ### Hardware limitations in CI
 
