@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    # Fork PRs are skipped so they never execute on a self-hosted runner.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    # Repositories can opt into a self-hosted runner by setting CI_RUNNER_LABELS
+    # to a JSON array of labels; forks fall back to GitHub-hosted macos-latest.
+    runs-on: ${{ fromJSON(vars.CI_RUNNER_LABELS || '["macos-latest"]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: make build
+      - name: Test
+        run: make test
