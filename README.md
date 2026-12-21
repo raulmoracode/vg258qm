@@ -216,7 +216,7 @@ Usage:
 ├── CONTRIBUTING.md                  # Contribution workflow and checks
 ├── LICENSE                          # MIT license
 ├── SECURITY.md                      # Private vulnerability reporting
-├── .github/workflows/ci.yml         # CI: make build and make test on macos-latest
+├── .github/workflows/ci.yml         # CI: make build and make test (hosted or self-hosted runner)
 ├── .github/CODEOWNERS               # Repository ownership
 ├── .editorconfig
 └── .gitignore
@@ -281,7 +281,7 @@ Results observed while developing this repository:
 - `./bin/force_edid --reset` restored the generic `1280x720@50 Hz`; applying again restored `VG258QM 1920x1080@60`.
 - Reconnecting the monitor cleared the override (it is runtime-only), which is the reason the LaunchAgent exists.
 
-Continuous integration: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `make build` and `make test` on `macos-latest` for pushes to `main` and pull requests, with `contents: read` permission. The actual override cannot be exercised in CI because it needs the physical display and the DCP service.
+Continuous integration: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `make build` and `make test` for pushes to `main` and same-repository pull requests, with `contents: read` permission. It uses GitHub-hosted `macos-latest` by default, or the runner labels in the repository variable `CI_RUNNER_LABELS` when set (the main repository uses a self-hosted macOS runner). Fork pull requests are skipped. The actual override cannot be exercised in CI because it needs the physical display and the DCP service.
 
 ## Contributing, security and conduct
 
