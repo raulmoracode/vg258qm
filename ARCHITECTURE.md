@@ -33,7 +33,7 @@ base block plus CTA-861 extension) for vendor `0x06b3`, product `0x2582`, name
 | `scripts/` | User LaunchAgent install and uninstall scripts. |
 | `Makefile` | Build, test and run targets; `bin/` is gitignored. |
 | `tests/test_edid.py` | Validates the bundled EDID and `force_edid` argument/validation behavior. |
-| `.github/workflows/ci.yml` | Builds and tests on `macos-latest` for pushes to `main` and pull requests. |
+| `.github/workflows/ci.yml` | Builds and tests for pushes to `main` and same-repository pull requests; uses GitHub-hosted `macos-latest` by default or the labels in `CI_RUNNER_LABELS` when set. Fork pull requests are skipped. |
 
 ### `force_edid`
 
@@ -146,11 +146,18 @@ connections and collect no telemetry.
   `/System`. The LaunchAgent is a per-user agent in `gui/$(id -u)`.
 - **No network, no sudo, no telemetry.** The tools only touch local IOKit and
   CoreGraphics state.
-- **CI cannot exercise the fix.** GitHub's `macos-latest` runners have no
-  attached VG258QM and no DCP display service for it, so CI runs `make build`
-  and `make test` (bundled EDID checks, `force_edid` rejection of an invalid
-  EDID, `bash -n` on the scripts). The real override path is verified manually
-  on hardware.
+- **CI runner selection.** `.github/workflows/ci.yml` reads the repository
+  variable `CI_RUNNER_LABELS` as a JSON array of runner labels and falls back to
+  `["macos-latest"]`. The main repository sets it to
+  `["self-hosted","macOS","ARM64","vg258qm-mac"]` so CI runs on its self-hosted
+  macOS runner; forks inherit no variable and use GitHub-hosted runners. Fork
+  pull requests are skipped so untrusted code never runs on the self-hosted
+  runner.
+- **CI cannot exercise the fix.** GitHub-hosted `macos-latest` runners and the
+  self-hosted runner have no attached VG258QM and no DCP display service for
+  it, so CI runs `make build` and `make test` (bundled EDID checks,
+  `force_edid` rejection of an invalid EDID, `bash -n` on the scripts). The
+  real override path is verified manually on hardware.
 
 ## Why file-based overrides are ignored on Apple Silicon
 

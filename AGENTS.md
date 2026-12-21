@@ -46,9 +46,11 @@ Apple Silicon, Xcode Command Line Tools (`clang`), `python3` and `bash`.
   The LaunchAgent reapplies it at load and every 10 seconds. Its plist embeds
   absolute repository paths, so reinstalling is required after moving the
   checkout.
-- CI runs on `macos-latest` and can only build and run the non-hardware tests.
-  The actual override must be verified on real hardware and described in the
-  pull request.
+- CI runs on GitHub-hosted `macos-latest` by default, or on the runner labels in
+  the repository variable `CI_RUNNER_LABELS` when set (the main repository uses
+  a self-hosted macOS runner). Fork pull requests are skipped. CI can only build
+  and run the non-hardware tests; the actual override must be verified on real
+  hardware and described in the pull request.
 - Follow `.editorconfig`. Never commit to `main`; use the branch, commit,
   check and label rules in [CONTRIBUTING.md](CONTRIBUTING.md). Report
   vulnerabilities privately as described in [SECURITY.md](SECURITY.md).

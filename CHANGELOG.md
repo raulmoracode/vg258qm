@@ -30,7 +30,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   argument handling, plus `bash -n` syntax checks for the scripts via
   `make test`.
 - CI workflow `.github/workflows/ci.yml` running `make build` and `make test`
-  on `macos-latest` for pushes to `main` and pull requests.
+  for pushes to `main` and same-repository pull requests on `macos-latest` by
+  default, or on a self-hosted runner when the `CI_RUNNER_LABELS` repository
+  variable is set. Fork pull requests are skipped.
 - Documentation: `README.md`, `ARCHITECTURE.md`, `CONTRIBUTING.md`,
   `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`, `docs/DIAGNOSIS.md`,
   `docs/HOW-IT-WORKS.md`, `docs/TROUBLESHOOTING.md` and `AGENTS.md`.
