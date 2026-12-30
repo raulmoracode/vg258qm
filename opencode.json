@@ -1,0 +1,19 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "plugins": [
+        "@raulmoracode/opencode-require@latest",
+        "@raulmoracode/opencode-policy@latest",
+        "@raulmoracode/opencode-path@latest",
+        "@raulmoracode/opencode-doctor@latest",
+        "@raulmoracode/opencode-usage@latest",
+        "@raulmoracode/opencode-git@latest",
+        "@raulmoracode/opencode-terminal@latest",
+        "@raulmoracode/opencode-vscode@latest",
+        "@raulmoracode/opencode-links@latest",
+        "@raulmoracode/opencode-pull-requests@latest",
+        "@raulmoracode/opencode-issues@latest",
+        "@raulmoracode/opencode-repository@latest",
+        "@raulmoracode/opencode-desktop-sidebar@latest"
+    ],
+    "skills": ["https://skills.raulmoracode.com"]
+}
